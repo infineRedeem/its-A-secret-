@@ -1,0 +1,24 @@
+:root{--ink:#fff6ec;--gold:#ffd08a;--rose:#ff7f8e;--glass:rgba(58,22,48,.58)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2a1030;color:var(--ink);font:17px/1.5 Georgia,serif;overflow:hidden;height:100vh;height:100dvh;touch-action:manipulation}
+h1,h2{font-weight:400;font-style:italic;line-height:1.15;text-shadow:0 2px 18px rgba(60,10,40,.8)}
+h1{font-size:44px}h2{font-size:29px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid rgba(255,220,180,.5);background:var(--glass);border-radius:14px}
+button:focus-visible{outline:3px solid var(--gold)}
+.go{background:linear-gradient(120deg,#ffb36b,#ff6f86);color:#35102b;border:0;padding:13px 28px;border-radius:40px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#gl{position:fixed;inset:0;width:100%;height:100%;background:linear-gradient(#3b1d5a,#e0667a 45%,#ffc27d 55%,#3a1838)}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 18px 26px;text-align:center;overflow-y:auto}
+#top{width:100%;max-width:420px}#panel{width:100%;max-width:420px;background:var(--glass);backdrop-filter:blur(10px);border-radius:24px;padding:18px;margin-top:14px;animation:in .6s}
+@keyframes in{from{opacity:0;transform:translateY(24px);filter:blur(10px)}}
+#dots{letter-spacing:8px;color:var(--gold);font-size:13px;margin-bottom:6px}
+#panel p{margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;min-height:48px}
+.tile{width:42px;height:48px;font-size:22px}.tile.used{opacity:.2}
+.lamps{display:grid;grid-template-columns:repeat(5,52px)}.lan{width:52px;height:62px;border-radius:26px 26px 18px 18px;background:radial-gradient(#ffe3a6,#ff8a5c 70%,#b9466a);color:#4a1530;font-size:22px;animation:bob 3s ease-in-out infinite}
+.lan:nth-child(even){animation-delay:-1.5s}.lan.lit{opacity:.45}
+@keyframes bob{50%{transform:translateY(-9px)}}
+#field{position:relative;height:240px;overflow:hidden;border-radius:16px;border:1px dashed rgba(255,220,180,.4)}
+.fall{position:absolute;width:54px;height:54px;border:0;background:none;font-size:34px;color:var(--rose);text-shadow:0 -14px 8px rgba(255,127,142,.5)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.card{height:64px;font-size:28px}
+.card.open{background:#fff0dc;color:#4a1530}
