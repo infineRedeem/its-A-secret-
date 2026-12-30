@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>For Mira</title>
-<meta name="claude:search" content="A love-letter mini game for Mira with four small games: word scramble, five wish lanterns, a heart-catching game and a memory match, ending in a letter. It plays over a golden-hour 3D sea with a floating heart.">
+<meta name="claude:search" content="A love-letter mini game for Mira with four small games: word scramble, ten lanterns, a heart-catching game and a memory match, ending in a letter. It plays over a golden-hour 3D sea with a floating heart.">
 <style>
 :root{--ink:#fff6ec;--gold:#ffd08a;--rose:#ff7f8e;--glass:rgba(58,22,48,.58)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -23,7 +23,7 @@ button:focus-visible{outline:3px solid var(--gold)}
 #panel p{margin-bottom:12px}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;min-height:48px}
 .tile{width:42px;height:48px;font-size:22px}.tile.used{opacity:.2}
-.lan{width:56px;height:70px;border-radius:26px 26px 18px 18px;background:radial-gradient(#ffe3a6,#ff8a5c 70%,#b9466a);color:#4a1530;font-size:22px;animation:bob 3s ease-in-out infinite}
+.lamps{display:grid;grid-template-columns:repeat(5,52px)}.lan{width:52px;height:62px;border-radius:26px 26px 18px 18px;background:radial-gradient(#ffe3a6,#ff8a5c 70%,#b9466a);color:#4a1530;font-size:22px;animation:bob 3s ease-in-out infinite}
 .lan:nth-child(even){animation-delay:-1.5s}.lan.lit{opacity:.45}
 @keyframes bob{50%{transform:translateY(-9px)}}
 #field{position:relative;height:240px;overflow:hidden;border-radius:16px;border:1px dashed rgba(255,220,180,.4)}
@@ -122,10 +122,21 @@ function words(){const W=[['MISS','What I do every hour you’re not here.'],['S
   const clr=el('button','tile','↺');clr.setAttribute('aria-label','Clear letters');clr.onclick=reset;
   P.append(out,tiles,msg,clr);clr.style.marginRight='10px';})()}
 
-function lanterns(){screen('5 things I love about you','Light every lantern.');
- const L=['Your laugh. It fixes days you don’t even know were broken.','The way you care about people, quietly and completely.','How your eyes light up when you talk about something you love.','That I can be fully myself with you.','You. Even your stubborn side. Especially that.'];
- const row=el('div','row'),msg=el('p','','Which one first?');let lit=0;
- L.forEach((t,i)=>{const b=el('button','lan',i+1);b.onclick=()=>{msg.textContent=t;burst();if(!b.classList.contains('lit')){b.classList.add('lit');if(++lit===5)next('Next game')}};row.append(b)});P.append(row,msg)}
+function lanterns(){screen('10 things I like about you','Here they are, Mira ❤️ Light every lantern.');
+ const L=[
+ "Your smile – It has a way of brightening my day without you even trying.",
+ "Your eyes – I could get lost in them and never complain.",
+ "Your caring nature – The little ways you check on me mean more than you realize.",
+ "Your personality – I love how you can be sweet, playful and serious all at once.",
+ "The way you express your feelings – You make it easy for me to understand what's in your heart.",
+ "Your laugh – It's one of those sounds I could listen to all day.",
+ "Your patience – Even when I'm not at my best, you still try to understand me.",
+ "Your affection – I love the little moments when you remind me that you miss me.",
+ "The way you appreciate me – You make me feel like the things I do for you actually matter.",
+ "The way you make me feel – Loved, wanted, appreciated and genuinely happy to have you in my life."
+];
+ const row=el('div','row lamps'),msg=el('p','','Which one first?');let lit=0;
+ L.forEach((t,i)=>{const b=el('button','lan',i+1);b.onclick=()=>{msg.textContent=(i+1)+'. '+t;burst();if(!b.classList.contains('lit')){b.classList.add('lit');if(++lit===10)next('Next game')}};row.append(b)});P.append(row,msg)}
 
 function catcher(){screen('Close the distance','Catch 12 hearts to bring me back to you.');
  const msg=el('p','','Distance left: 12 hearts'),f=el('div');f.id='field';P.append(msg,f);let left=12;
